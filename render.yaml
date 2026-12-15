@@ -1,0 +1,20 @@
+# Render blueprint: one free web service that hosts the API, the paid demo services and the dashboard.
+services:
+  - type: web
+    name: harnesssafe
+    runtime: node
+    plan: free
+    buildCommand: cd web && npm ci && npm run build && cd ../server && npm ci
+    startCommand: node server/src/index.js
+    healthCheckPath: /api/info
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NETWORK
+        value: baseSepolia
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: AGENT_PRIVATE_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false

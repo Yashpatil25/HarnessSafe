@@ -92,6 +92,14 @@ cd web && VITE_NETWORK=localhost npm run dev # terminal 3
 cd server && NETWORK=localhost PORT=8788 npm run smoke   # end-to-end check of the payment rails
 ```
 
+## Host it (one free Render service)
+
+`render.yaml` deploys the API, the paid demo services and the dashboard as one web service: Express serves `web/dist` next to the API.
+
+1. On render.com: **New → Blueprint**, then pick this repo.
+2. Fill in the two secrets it asks for: `AGENT_PRIVATE_KEY` and `GEMINI_API_KEY`.
+3. Open `https://<service>.onrender.com`. On the free plan the service sleeps when idle, so the first load takes about a minute.
+
 ## Security notes
 - The agent key can only call `pay()`; limits, allowlist, approvals, pause and withdrawals are `onlyOwner`.
 - Custom errors for every rule; checks-effects-interactions + `ReentrancyGuard`; `SafeERC20` transfers.

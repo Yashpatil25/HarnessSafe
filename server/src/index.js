@@ -1,4 +1,7 @@
 import express from "express";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { NETWORK, PORT, agentAccount, deployment } from "./config.js";
 import { paidApi, publicCatalog } from "./services.js";
 import { getBudget, runs, startRun } from "./agent.js";
@@ -36,5 +39,9 @@ app.get("/api/agent/runs/:id", (req, res) => {
   const run = runs.get(req.params.id);
   run ? res.json(run) : res.status(404).json({ error: "no such run" });
 });
+
+// In production one service hosts both: serve the built dashboard (npm run build in web/) if present.
+const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "web", "dist");
+if (fs.existsSync(dist)) app.use(express.static(dist));
 
 app.listen(PORT, () => console.log(`HarnessSafe server on http://localhost:${PORT} (${NETWORK}), agent ${agentAccount.address}`));
