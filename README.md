@@ -11,6 +11,23 @@ HarnessSafe gives an AI agent its own testnet wallet to pay for APIs per request
 - 🧾 Every executed payment is **recorded onchain** and shown in the payment log.
 - 🌐 Services use an HTTP **402 Payment Required** flow: the API quotes a price + one-time nonce, the agent pays onchain with that nonce, and the API verifies the payment on-chain before serving data.
 
+## Live demo
+
+**https://harnesssafe.onrender.com** (free hosting: the first load after a quiet period takes about a minute)
+
+| Deployed on Base Sepolia (84532) | Address |
+|---|---|
+| AgentWallet (policy + payment log) | [`0x35f960De5324F72d633077b49A09BC724346BD5C`](https://base-sepolia.blockscout.com/address/0x35f960De5324F72d633077b49A09BC724346BD5C?tab=contract) |
+| tUSDC (test token, 6 decimals) | [`0x35781E3d087d1bC02Bd258b017bC8cAB7FD2717D`](https://base-sepolia.blockscout.com/address/0x35781E3d087d1bC02Bd258b017bC8cAB7FD2717D?tab=contract) |
+| Agent (the AI's own key) | [`0xB1Bd0D1Dbfa7A58D40f922979f298B36A0e27f20`](https://sepolia.basescan.org/address/0xB1Bd0D1Dbfa7A58D40f922979f298B36A0e27f20) |
+
+Both contracts are source-verified on Sourcify (exact match).
+
+**Try it in 60 seconds** (no wallet needed for the first and third):
+1. Click **Weather in Mumbai**: 0.05 tUSDC is under every limit, so the agent pays on its own and the payment appears in the log with a Basescan link.
+2. Click **7-day ETH market report**: 2.00 tUSDC is above the 1 tUSDC approval threshold, so the contract holds the payment and the agent waits. Only the owner wallet can approve it.
+3. Click **BTC price + alpha signals**: the price is bought, but AgentWallet refuses the payment to the unlisted "alpha" provider (`NotAllowlisted`), and the agent explains why.
+
 ## How it meets the PS-02 must-haves
 
 | Must have | Where |
