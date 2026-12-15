@@ -1,0 +1,14 @@
+{
+  "name": "agentleash-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "smoke": "node scripts/smoke.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "viem": "^2.58.13"
+  }
+}

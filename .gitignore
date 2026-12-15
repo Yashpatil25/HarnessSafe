@@ -1,0 +1,9 @@
+node_modules/
+.env
+.hardhat-cache/
+contracts/artifacts/
+contracts/cache/
+contracts/typechain-types/
+contracts/coverage/
+web/dist/
+deployments/localhost.json
