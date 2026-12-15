@@ -101,8 +101,8 @@ export default function App() {
     <div className="page">
       <header>
         <div>
-          <h1>🦮 AgentLeash</h1>
-          <p className="muted">An AI agent with its own wallet, on a leash you control onchain.</p>
+          <h1>🛡️ HarnessSafe</h1>
+          <p className="muted">An AI agent with its own wallet, in a safety harness you control onchain.</p>
         </div>
         <div className="row">
           <span className="badge">{NETWORK === "localhost" ? "Local chain" : "Base Sepolia"}</span>

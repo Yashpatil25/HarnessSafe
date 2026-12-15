@@ -1,5 +1,5 @@
 {
-  "name": "agentleash-contracts",
+  "name": "harnesssafe-contracts",
   "version": "1.0.0",
   "scripts": {
     "compile": "hardhat compile",

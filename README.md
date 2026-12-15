@@ -1,9 +1,9 @@
-# AgentLeash: AI agents with onchain wallets, on a leash
+# HarnessSafe: AI agents with onchain wallets, in a safety harness
 
 **ChainShift 2026 · PS-02 · AI agents with onchain wallets**
 
 AI agents can plan and act, but giving one a wallet today means trusting it with everything in it.
-AgentLeash gives an AI agent its own testnet wallet to pay for APIs per request, while the **owner's rules live in a smart contract**, so a confused or compromised agent physically cannot overspend.
+HarnessSafe gives an AI agent its own testnet wallet to pay for APIs per request, while the **owner's rules live in a smart contract**, so a confused or compromised agent physically cannot overspend.
 
 - 🤖 The agent (Gemini) decides which paid API it needs for a task and pays for each call itself.
 - 📜 `AgentWallet` (Solidity, Base Sepolia) enforces the owner's policy **onchain**: allowlisted payees, per-payment cap, daily budget, emergency pause.

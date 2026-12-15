@@ -37,4 +37,4 @@ app.get("/api/agent/runs/:id", (req, res) => {
   run ? res.json(run) : res.status(404).json({ error: "no such run" });
 });
 
-app.listen(PORT, () => console.log(`AgentLeash server on http://localhost:${PORT} (${NETWORK}), agent ${agentAccount.address}`));
+app.listen(PORT, () => console.log(`HarnessSafe server on http://localhost:${PORT} (${NETWORK}), agent ${agentAccount.address}`));
