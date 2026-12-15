@@ -108,12 +108,22 @@ const tools = [{
 async function gemini(contents) {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error("GEMINI_API_KEY is not set in .env");
-  const model = process.env.GEMINI_MODEL || "gemini-flash-latest";
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-    method: "POST",
-    headers: { "content-type": "application/json", "x-goog-api-key": key },
-    body: JSON.stringify({ systemInstruction: { parts: [{ text: systemInstruction() }] }, contents, tools }),
-  });
+  const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+  let r;
+  for (let attempt = 1; ; attempt++) {
+    r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-goog-api-key": key },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: systemInstruction() }] }, contents, tools,
+        generationConfig: { thinkingConfig: { thinkingLevel: "low" } }, // full thinking took 30-40s per step
+      }),
+      signal: AbortSignal.timeout(60_000),
+    });
+    // Gemini's free tier often answers 503/429 under load; a short backoff usually clears it.
+    if (r.ok || ![429, 500, 503].includes(r.status) || attempt === 4) break;
+    await sleep(2000 * attempt);
+  }
   if (!r.ok) throw new Error(`Gemini ${r.status}: ${(await r.text()).slice(0, 300)}`);
   const content = (await r.json()).candidates?.[0]?.content;
   if (!content?.parts) throw new Error("Gemini returned no content");
@@ -137,7 +147,7 @@ async function runAgent(task, log) {
     for (const call of calls) {
       log("think", `Decided to call ${call.name}${call.args ? ` ${JSON.stringify(call.args)}` : ""}`);
       const result = await runTool(call.name, call.args ?? {}, log);
-      parts.push({ functionResponse: { name: call.name, response: { result } } });
+      parts.push({ functionResponse: { id: call.id, name: call.name, response: { result } } });
     }
     contents.push({ role: "user", parts });
   }
