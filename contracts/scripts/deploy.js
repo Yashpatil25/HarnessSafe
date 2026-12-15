@@ -4,12 +4,12 @@ const path = require("path");
 const { ethers, network, artifacts } = require("hardhat");
 
 const usdc = (n) => ethers.parseUnits(String(n), 6);
-const GAS_TOP_UP = ethers.parseEther("0.003");
+const GAS_TOP_UP = ethers.parseEther("0.001");
 
 async function topUp(deployer, to) {
   if ((await ethers.provider.getBalance(to)) >= GAS_TOP_UP) return;
   await (await deployer.sendTransaction({ to, value: GAS_TOP_UP })).wait();
-  console.log("Sent 0.003 ETH for gas to", to);
+  console.log("Sent 0.001 ETH for gas to", to);
 }
 
 async function main() {
