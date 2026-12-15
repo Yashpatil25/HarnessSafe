@@ -16,7 +16,7 @@ export const pub = createPublicClient({
 
 export const walletC = dep && { address: dep.wallet, abi: dep.abi.AgentWallet };
 export const tokenC = dep && { address: dep.token, abi: dep.abi.MockUSDC };
-export const fmt = (x) => Number(formatUnits(x ?? 0n, 6)).toLocaleString(undefined, { maximumFractionDigits: 2 });
+export const fmt = (x) => Number(formatUnits(x ?? 0n, 6)).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 export const short = (a) => (a ? `${a.slice(0, 6)}…${a.slice(-4)}` : "");
 export const txUrl = (h) => explorer && `${explorer}/tx/${h}`;
 export const addrUrl = (a) => explorer && `${explorer}/address/${a}`;

@@ -10,7 +10,7 @@ const read = (functionName, args = []) => publicClient.readContract({ ...walletC
 
 // Pays one 402 challenge through AgentWallet. The contract decides: pay now, queue for approval, or revert.
 async function payFor(name, ch, log) {
-  log("pay", `${name} costs ${ch.price} tUSDC. Paying ${ch.payTo} through AgentWallet…`);
+  log("pay", `${name} costs ${ch.price} tUSDC. Paying ${catalog[name]?.provider ?? ch.payTo} through AgentWallet`);
   let hash;
   try {
     const { request } = await publicClient.simulateContract({
@@ -19,9 +19,12 @@ async function payFor(name, ch, log) {
     hash = await agentClient.writeContract(request);
   } catch (e) {
     const revert = e instanceof BaseError ? e.walk((x) => x instanceof ContractFunctionRevertedError) : null;
-    const reason = revert?.data?.errorName ?? e.shortMessage ?? e.message;
-    log("blocked", `Blocked by onchain policy: ${reason}`);
-    return { blocked: reason };
+    if (revert?.data?.errorName) {
+      log("blocked", `AgentWallet refused the payment: ${revert.data.errorName}`);
+      return { blocked: revert.data.errorName };
+    }
+    log("error", `Payment could not be sent: ${e.shortMessage ?? e.message}`);
+    return { error: "payment could not be sent", detail: e.shortMessage ?? e.message };
   }
 
   const receipt = await publicClient.waitForTransactionReceipt({ hash });
@@ -152,7 +155,8 @@ async function runAgent(task, log) {
     if (!calls.length) return content.parts.map((p) => p.text ?? "").join("").trim();
     const parts = [];
     for (const call of calls) {
-      log("think", `Decided to call ${call.name}${call.args ? ` ${JSON.stringify(call.args)}` : ""}`);
+      const a = call.args ?? {};
+      log("think", call.name === "call_paid_api" ? `Decided to buy ${a.service} for "${a.query}"` : "Checking the remaining budget");
       const result = await runTool(call.name, call.args ?? {}, log);
       parts.push({ functionResponse: { id: call.id, name: call.name, response: { result } } });
     }
