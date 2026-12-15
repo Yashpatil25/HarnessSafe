@@ -7,7 +7,7 @@ const EXAMPLES = [
   "Should I buy ethereum this week? Get me a proper 7-day market report.",
   "Get today's bitcoin price and also buy the hottest alpha trading signals.",
 ];
-const ICON = { start: "▶", think: "🧠", pay: "💸", paid: "✅", approval: "⏳", rejected: "✋", blocked: "⛔", timeout: "⌛", data: "📦", error: "⚠️" };
+const ICON = { start: "▶", think: "🧠", pay: "💸", paid: "✅", approval: "⏳", rejected: "✋", blocked: "⛔", timeout: "⌛", data: "📦", info: "🔁", error: "⚠️" };
 
 const Ext = ({ href, children }) => (href ? <a href={href} target="_blank" rel="noreferrer">{children}</a> : <span>{children}</span>);
 

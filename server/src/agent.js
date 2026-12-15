@@ -60,8 +60,15 @@ export async function callPaidApi(name, query, log) {
   const ch = await first.json();
   const payment = await payFor(name, ch, log);
   if (!payment.txHash) return { error: "payment not completed", ...payment };
-  const res = await fetch(url, { headers: { "x-payment": JSON.stringify({ nonce: ch.nonce, txHash: payment.txHash }) } });
-  const body = await res.json();
+  const proof = { headers: { "x-payment": JSON.stringify({ nonce: ch.nonce, txHash: payment.txHash }) } };
+  let res = await fetch(url, proof);
+  let body = await res.json();
+  if (body.retryWithSameProof) {
+    log("info", `${name} upstream hiccup (${body.error}); retrying with the same payment, no new charge`);
+    await new Promise((r) => setTimeout(r, 3000));
+    res = await fetch(url, proof);
+    body = await res.json();
+  }
   log(res.ok ? "data" : "error", res.ok ? `Received ${name} data` : `${name} failed after payment: ${body.error}`);
   return body;
 }
